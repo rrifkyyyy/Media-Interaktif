@@ -159,7 +159,6 @@
       justify-content: space-between;
       padding: 24px 32px;
     }
-    /* Bintang latar 3D */
     .space-stars-layer {
       position: absolute;
       inset: -20px;
@@ -177,7 +176,6 @@
       animation: twinkleStars 3.5s ease-in-out infinite alternate;
       pointer-events: none;
     }
-    /* Garis Grid Orbit 3D */
     .orbit-grid-3d {
       position: absolute;
       left: 5%;
@@ -191,7 +189,6 @@
       transform: rotateX(68deg) translateZ(-20px);
       pointer-events: none;
     }
-    /* Bola Matahari 3D */
     .sun-sphere-3d {
       position: relative;
       width: 96px;
@@ -214,7 +211,6 @@
       border: 2px dashed rgba(255, 210, 43, 0.55);
       animation: spinRays 12s linear infinite;
     }
-    /* Jalur Sinar 3D & Foton */
     .solar-corridor-3d {
       position: relative;
       flex: 1;
@@ -259,7 +255,6 @@
     .photon-spark.launching {
       animation: photonTravel 1.8s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
     }
-    /* Bola Planet Bumi 3D */
     .earth-sphere-3d {
       position: relative;
       width: 84px;
@@ -284,7 +279,6 @@
         0 0 55px rgba(255, 209, 102, 0.55);
       transform: translateZ(45px) scale(1.06);
     }
-    /* Tekstur Benua Berputar di Dalam Bola Bumi 3D */
     .earth-continents-scroll {
       position: absolute;
       inset: 0;
@@ -305,6 +299,95 @@
       border-radius: 50%;
       box-shadow: inset 4px 0 12px rgba(255, 240, 150, 0.8);
       pointer-events: none;
+    }
+
+    /* ============================================================
+       PANGGUNG SIMULASI 3D SUB-MENU MANFAAT MATAHARI (MATERI 3)
+       ============================================================ */
+    .benefit-3d-viewport {
+      perspective: 1100px;
+      border-radius: 26px;
+      border: 3px solid #9bd7f5;
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      user-select: none;
+      box-shadow: inset 0 -18px 32px rgba(0, 0, 0, 0.14), 0 12px 24px rgba(22, 119, 190, 0.14);
+    }
+    .benefit-3d-stage {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px;
+    }
+    /* Lantai Tanah / Padang 3D */
+    .ground-plane-3d {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -28px;
+      height: 115px;
+      transform: rotateX(62deg) translateZ(-12px);
+      border-top: 4px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+    /* Matahari Mini 3D di Sudut Panggung Sub-Menu */
+    .mini-sun-3d {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff7b2 0%, #ffd22b 40%, #ff8b2b 85%);
+      box-shadow: 0 0 28px #ffb703, 0 0 55px rgba(255, 183, 3, 0.65);
+      transform: translateZ(35px);
+      animation: solarPulse3d 3s ease-in-out infinite;
+    }
+    /* Berkas Cahaya Diagonal 3D ke Objek */
+    .diagonal-sunbeam-3d {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      width: 75%;
+      height: 190px;
+      background: linear-gradient(125deg, rgba(255, 232, 117, 0.68) 0%, rgba(255, 214, 70, 0.18) 65%, transparent 100%);
+      clip-path: polygon(0% 0%, 16% 0%, 100% 100%, 42% 100%);
+      transform: translateZ(15px);
+      opacity: 0.25;
+      transition: opacity 0.6s ease, filter 0.6s ease;
+      pointer-events: none;
+    }
+    .diagonal-sunbeam-3d.active-ray {
+      opacity: 0.95;
+      filter: drop-shadow(0 0 18px rgba(255, 210, 43, 0.8));
+    }
+    /* Kartu Objek 3D Melayang */
+    .prop-3d-node {
+      transform: translateZ(38px);
+      transition: transform 0.5s cubic-bezier(.34,1.56,.64,1), filter 0.5s ease;
+    }
+    .prop-3d-node.energized {
+      transform: translateZ(56px) scale(1.12);
+      filter: drop-shadow(0 12px 16px rgba(255, 183, 3, 0.45));
+    }
+    /* Partikel Mengapung (Oksigen / Hawa Hangat / Energi) */
+    .float-particle-3d {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: particleRise3d 1.9s ease-out forwards;
+      transform: translateZ(50px);
+    }
+    @keyframes particleRise3d {
+      0% { opacity: 0; transform: translateZ(50px) translateY(10px) scale(0.7); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translateZ(65px) translateY(-65px) scale(1.1); }
     }
 
     @keyframes twinkleStars {
@@ -859,7 +942,7 @@
                   <div class="flip-goal-back bg-[#1677be] text-white shadow-lg">
                     <span class="text-3xl">🧩</span>
                     <p class="mt-2 font-extrabold text-lg">Misi Rahasia 3:</p>
-                    <p class="mt-1 text-sm leading-relaxed">Kamu akan bermain Game Sortir Kartu untuk mengelompokkan manfaat Matahari!</p>
+                    <p class="mt-1 text-sm leading-relaxed">Kamu akan menjelajahi 3 sub-menu simulasi 3D manfaat Matahari dan bermain Game Sortir Kartu!</p>
                   </div>
                 </div>
               </div>
@@ -1156,7 +1239,6 @@
 
                 <!-- Panggung 3D Interaktif -->
                 <div id="space-3d-viewport" onmousemove="tiltSpace3D(event)" onmouseleave="resetSpace3D()" class="space-3d-viewport mt-4">
-                  <!-- HUD Informasi Atas di dalam Viewport 3D -->
                   <div class="absolute top-3 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
                     <span class="rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-extrabold text-[#ffd22b] inline-flex items-center gap-1.5">
                       <i data-lucide="orbit" class="w-3.5 h-3.5"></i> Jarak: ±150 Juta km
@@ -1170,7 +1252,6 @@
                     <div class="space-stars-layer"></div>
                     <div class="orbit-grid-3d"></div>
 
-                    <!-- Bola Matahari 3D -->
                     <div class="flex flex-col items-center z-10">
                       <div class="sun-sphere-3d">
                         <div class="sun-corona-ring"></div>
@@ -1178,12 +1259,10 @@
                       <span class="mt-2.5 text-xs font-extrabold text-[#ffd22b] tracking-wider uppercase bg-black/40 px-2.5 py-0.5 rounded-full">Matahari</span>
                     </div>
 
-                    <!-- Berkas Sinar 3D & Partikel Foton -->
                     <div class="solar-corridor-3d" id="solar-corridor-3d">
                       <div id="solar-beam-cone" class="solar-beam-cone"></div>
                     </div>
 
-                    <!-- Bola Bumi 3D -->
                     <div class="flex flex-col items-center z-10">
                       <div id="earth-sphere-3d" class="earth-sphere-3d">
                         <div class="earth-continents-scroll"></div>
@@ -1193,7 +1272,6 @@
                     </div>
                   </div>
 
-                  <!-- Petunjuk Kamera 3D di Bawah -->
                   <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
                     <span class="text-[11px] font-semibold text-white/70 bg-black/35 px-3 py-0.5 rounded-full">
                       Gerakkan kursor di layar angkasa untuk memutar sudut pandang 3D
@@ -1230,29 +1308,53 @@
         </div>
       </section>
 
-      <!-- 11. MATERI 3: MANFAAT CAHAYA MATAHARI -->
+      <!-- 11. MATERI 3: MANFAAT CAHAYA MATAHARI (DENGAN SUB-MENU & SIMULASI 3D MASING-MASING) -->
       <section id="benefits" class="page">
         <div class="content-wrap max-w-6xl">
           <div class="lesson-card p-6 sm:p-8 mb-6">
             <div id="captain-guide-benefits"></div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h1 class="main-title text-3xl sm:text-4xl font-bold text-[#075b9f]">Manfaat Matahari bagi Kehidupan</h1>
+              <div>
+                <h1 class="main-title text-3xl sm:text-4xl font-bold text-[#075b9f]">Manfaat Matahari bagi Kehidupan</h1>
+                <p class="mt-1 text-sm sm:text-base text-[#35566d]">Pilih salah satu sub-menu di bawah untuk masuk ke ruang simulasi 3D khusus Tumbuhan, Hewan, dan Manusia!</p>
+              </div>
               <span class="rounded-full bg-[#fff5cf] px-4 py-1.5 text-sm font-extrabold text-[#8a6200]">Materi Inti 3 • Misi 8/12</span>
+            </div>
+
+            <!-- Bar Navigasi Sub-Menu Cepat -->
+            <div class="mt-5 flex flex-wrap items-center gap-2.5 pt-4 border-t-2 border-dashed border-[#d4ecf8]">
+              <button type="button" id="subtab-overview" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#075b9f] text-white px-4 py-2 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span>Semua Pilihan (3)</span>
+              </button>
+              <button type="button" id="subtab-tumbuhan" onclick="openBenefitSubmenu('tumbuhan')" class="rounded-xl bg-[#e8f7ec] text-[#247642] border-2 border-[#8cd19e] px-4 py-2 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5">
+                <span>🌱 A. Tumbuhan</span> <span id="subdone-tumbuhan" class="hidden">✅</span>
+              </button>
+              <button type="button" id="subtab-hewan" onclick="openBenefitSubmenu('hewan')" class="rounded-xl bg-[#fff0e2] text-[#b85200] border-2 border-[#ffc896] px-4 py-2 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5">
+                <span>🦋 B. Hewan</span> <span id="subdone-hewan" class="hidden">✅</span>
+              </button>
+              <button type="button" id="subtab-manusia" onclick="openBenefitSubmenu('manusia')" class="rounded-xl bg-[#eefaff] text-[#075b9f] border-2 border-[#9cd6f5] px-4 py-2 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5">
+                <span>🧑 C. Manusia</span> <span id="subdone-manusia" class="hidden">✅</span>
+              </button>
             </div>
           </div>
 
-          <div class="grid md:grid-cols-3 gap-5">
+          <!-- TAMPILAN 0: MENU PILIHAN 3 SUB-MENU -->
+          <div id="benefit-view-overview" class="grid md:grid-cols-3 gap-5">
             <article class="stagger-item topic-card lesson-card flex flex-col" style="--stagger:0">
               <img loading="lazy" src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tumbuhan membutuhkan cahaya Matahari untuk fotosintesis">
               <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h2 class="text-2xl font-extrabold text-[#247642]">A. Bagi Tumbuhan <span class="leaf-sway">🌱</span></h2>
-                  <p class="mt-3 leading-relaxed">
-                    Tumbuhan membutuhkan cahaya Matahari untuk membuat makanannya sendiri. Proses ini disebut <strong>fotosintesis</strong>. Dengan bantuan cahaya Matahari, tumbuhan dapat tumbuh dengan baik.
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-[#e8f7ec] px-3 py-0.5 text-xs font-extrabold text-[#247642]">Sub-Menu 1</span>
+                    <span id="cardbadge-tumbuhan" class="text-xs font-extrabold text-[#247642]">Simulasi 3D</span>
+                  </div>
+                  <h2 class="mt-2 text-2xl font-extrabold text-[#247642]">A. Bagi Tumbuhan <span class="leaf-sway">🌱</span></h2>
+                  <p class="mt-2 leading-relaxed text-sm sm:text-base">
+                    Tumbuhan membutuhkan cahaya Matahari untuk membuat makanannya sendiri melalui proses <strong>fotosintesis</strong>.
                   </p>
                 </div>
-                <button type="button" onclick="showBenefitDetail('tumbuhan')" class="mt-4 w-full rounded-xl bg-[#e8f7ec] py-2.5 font-extrabold text-[#247642] border border-[#9cd6ad] hover:scale-105 transition inline-flex items-center justify-center gap-1.5">
-                  <i data-lucide="sprout" class="w-4 h-4"></i> <span>Simulasi Fotosintesis</span>
+                <button type="button" onclick="openBenefitSubmenu('tumbuhan')" class="mt-5 w-full big-action rounded-xl bg-[#2fa35c] py-3 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <span>Buka Sub-Menu &amp; 3D</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
               </div>
             </article>
@@ -1261,13 +1363,17 @@
               <img loading="lazy" src="https://images.pexels.com/photos/672142/pexels-photo-672142.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hewan mendapatkan kehangatan dan makanan berkat Matahari">
               <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h2 class="text-2xl font-extrabold text-[#d46c16]">B. Bagi Hewan <span class="earth-globe-anim">🦋</span></h2>
-                  <p class="mt-3 leading-relaxed">
-                    Panas Matahari membantu menghangatkan tubuh hewan. Matahari juga membantu tumbuhan tumbuh sehingga hewan mendapatkan makanan.
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-[#fff0e2] px-3 py-0.5 text-xs font-extrabold text-[#b85200]">Sub-Menu 2</span>
+                    <span id="cardbadge-hewan" class="text-xs font-extrabold text-[#b85200]">Simulasi 3D</span>
+                  </div>
+                  <h2 class="mt-2 text-2xl font-extrabold text-[#d46c16]">B. Bagi Hewan <span class="earth-globe-anim">🦋</span></h2>
+                  <p class="mt-2 leading-relaxed text-sm sm:text-base">
+                    Panas Matahari membantu menghangatkan tubuh hewan serta menumbuhkan tumbuhan sebagai sumber makanan hewan.
                   </p>
                 </div>
-                <button type="button" onclick="showBenefitDetail('hewan')" class="mt-4 w-full rounded-xl bg-[#fff0e2] py-2.5 font-extrabold text-[#b85200] border border-[#ffc896] hover:scale-105 transition inline-flex items-center justify-center gap-1.5">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i> <span>Lihat Manfaat Hewan</span>
+                <button type="button" onclick="openBenefitSubmenu('hewan')" class="mt-5 w-full big-action rounded-xl bg-[#ff8b2b] py-3 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <span>Buka Sub-Menu &amp; 3D</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
               </div>
             </article>
@@ -1276,44 +1382,254 @@
               <img loading="lazy" src="https://images.pexels.com/photos/1250346/pexels-photo-1250346.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Manusia memanfaatkan cahaya dan panas Matahari">
               <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h2 class="text-2xl font-extrabold text-[#075b9f]">C. Bagi Manusia 🧑</h2>
-                  <p class="mt-3 leading-relaxed">
-                    Manusia memanfaatkan Matahari untuk mengeringkan pakaian, membuat vitamin D dengan berjemur secukupnya, menerangi siang hari, dan menghasilkan listrik dari sel surya.
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-[#eefaff] px-3 py-0.5 text-xs font-extrabold text-[#075b9f]">Sub-Menu 3</span>
+                    <span id="cardbadge-manusia" class="text-xs font-extrabold text-[#075b9f]">Simulasi 3D</span>
+                  </div>
+                  <h2 class="mt-2 text-2xl font-extrabold text-[#075b9f]">C. Bagi Manusia 🧑</h2>
+                  <p class="mt-2 leading-relaxed text-sm sm:text-base">
+                    Manusia memanfaatkan Matahari untuk mengeringkan pakaian, membentuk vitamin D, menerangi siang hari, dan sel surya.
                   </p>
                 </div>
-                <button type="button" onclick="showBenefitDetail('manusia')" class="mt-4 w-full rounded-xl bg-[#eefaff] py-2.5 font-extrabold text-[#075b9f] border border-[#bfe4f7] hover:scale-105 transition inline-flex items-center justify-center gap-1.5">
-                  <i data-lucide="sun" class="w-4 h-4"></i> <span>Lihat Manfaat Manusia</span>
+                <button type="button" onclick="openBenefitSubmenu('manusia')" class="mt-5 w-full big-action rounded-xl bg-[#1677be] py-3 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <span>Buka Sub-Menu &amp; 3D</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
               </div>
             </article>
           </div>
 
-          <div id="benefit-interactive-box" class="hidden mt-5 lesson-card p-6 bg-gradient-to-r from-[#fffdf2] via-white to-[#eefaf1] border-2 border-[#ffd75e]">
-            <div class="flex flex-col sm:flex-row items-center gap-4">
-              <div id="benefit-anim-visual" class="text-5xl leaf-sway shrink-0">🌻</div>
-              <p id="benefit-interactive-text" class="text-lg font-bold text-[#15324b]"></p>
-            </div>
-          </div>
-
-          <!-- Simulasi Interaktif Jemuran Matahari -->
-          <div class="mt-6 lesson-card p-6 bg-gradient-to-r from-[#eefaff] to-[#fff9db] border-2 border-[#bfe4f7]">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span id="laundry-icon" class="text-4xl">👕💧</span>
-                <div>
-                  <h3 class="text-lg font-extrabold text-[#075b9f]">Eksperimen Mini: Jemur Pakaian di Bawah Matahari!</h3>
-                  <p id="laundry-status" class="text-sm font-semibold text-[#35566d]">Pakaian masih basah (0% kering). Tekan tombol di samping untuk menyinari dengan panas Matahari!</p>
-                </div>
+          <!-- TAMPILAN SUB-MENU A: BAGI TUMBUHAN + SIMULASI 3D FOTOSINTESIS -->
+          <div id="benefit-view-tumbuhan" class="hidden lesson-card p-6 sm:p-8 border-3 border-[#8cd19e]">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="rounded-full bg-[#e8f7ec] px-3.5 py-1 text-xs font-extrabold text-[#247642]">SUB-MENU 1 DARI 3 • MANFAAT BAGI TUMBUHAN</span>
+                <h2 class="main-title mt-2 text-2xl sm:text-3xl font-bold text-[#247642]">A. Manfaat Matahari bagi Tumbuhan 🌱</h2>
               </div>
-              <button type="button" id="dry-laundry-btn" onclick="dryClothesSim()" class="rounded-xl bg-[#ff8b2b] px-5 py-3 font-extrabold text-white shadow hover:scale-105 transition inline-flex items-center gap-1.5">
-                <i data-lucide="sun" class="w-4 h-4"></i> <span>Sinari Pakaian</span>
+              <button type="button" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#eefaff] border border-[#b9dff0] px-4 py-2 text-sm font-extrabold text-[#075b9f] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span>Daftar Sub-Menu</span>
               </button>
             </div>
-            <div class="progress-track mt-4">
-              <div id="laundry-progress" class="progress-fill" style="width: 0%"></div>
+
+            <div class="mt-5 grid lg:grid-cols-2 gap-6 items-center">
+              <div class="space-y-4">
+                <div class="rounded-2xl bg-[#e8f7ec] border-2 border-[#9cd6ad] p-5 text-base sm:text-lg leading-relaxed text-[#1b5e34]">
+                  <strong>Proses Fotosintesis:</strong> Tumbuhan membutuhkan cahaya Matahari untuk membuat makanannya sendiri. Dengan bantuan cahaya Matahari, air dari akar, dan karbon dioksida dari udara, tumbuhan dapat tumbuh subur dan menghasilkan oksigen segar!
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                  <div class="rounded-2xl bg-[#fff9db] border border-[#ffd75e] p-3">
+                    <span class="text-2xl block">☀️</span>
+                    <span class="text-xs font-extrabold text-[#8a6200]">Cahaya Matahari</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#eefaff] border border-[#9cd6f5] p-3">
+                    <span class="text-2xl block">💧</span>
+                    <span class="text-xs font-extrabold text-[#075b9f]">Air dari Tanah</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#e8f7ec] border border-[#8cd19e] p-3">
+                    <span class="text-2xl block">🫧</span>
+                    <span class="text-xs font-extrabold text-[#247642]">Oksigen ($O_2$)</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-3d-tumbuhan" onclick="triggerPlant3D()" class="w-full big-action rounded-2xl bg-[#2fa35c] px-5 py-3.5 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <i data-lucide="sun" class="w-5 h-5"></i> <span>Sinari Tumbuhan (Simulasi 3D Fotosintesis)</span>
+                </button>
+              </div>
+
+              <!-- Panggung 3D Tumbuhan -->
+              <div>
+                <div onmousemove="tiltBenefit3D(event, 'stage-3d-tumbuhan')" onmouseleave="resetBenefit3D('stage-3d-tumbuhan')" class="benefit-3d-viewport bg-gradient-to-b from-[#a8e6ff] via-[#dcf7ff] to-[#c7f9cc]">
+                  <div id="stage-3d-tumbuhan" class="benefit-3d-stage">
+                    <div class="ground-plane-3d bg-gradient-to-b from-[#40916c] to-[#2d6a4f]"></div>
+                    <div class="flex items-start justify-between z-10">
+                      <div class="mini-sun-3d"></div>
+                      <span id="hud-tumbuhan" class="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#247642] shadow">Status: Menunggu Cahaya</span>
+                    </div>
+                    <div id="ray-3d-tumbuhan" class="diagonal-sunbeam-3d"></div>
+                    <div id="particles-tumbuhan" class="absolute inset-0 pointer-events-none"></div>
+                    <div class="relative z-10 flex items-end justify-around pb-2">
+                      <div id="plant-node-1" class="prop-3d-node text-center">
+                        <span class="text-6xl block">🌱</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#247642]">Tunas Muda</span>
+                      </div>
+                      <div id="plant-node-2" class="prop-3d-node text-center">
+                        <span class="text-7xl block">🌻</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#247642]">Bunga Matahari</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p id="caption-3d-tumbuhan" class="mt-2.5 text-center text-xs sm:text-sm font-extrabold text-[#247642]">
+                  Klik tombol hijau untuk melihat cahaya 3D menyinari daun dan menghasilkan gelembung oksigen!
+                </p>
+              </div>
+            </div>
+
+            <!-- Tombol Navigasi Sub-Menu -->
+            <div class="mt-6 pt-4 border-t-2 border-dashed border-[#bde5c8] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#d9edf7] px-4 py-2.5 font-extrabold text-[#15324b] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Kembali ke 3 Pilihan</span>
+              </button>
+              <span class="text-xs sm:text-sm font-bold text-[#247642]">Sub-Menu 1 dari 3</span>
+              <button type="button" onclick="openBenefitSubmenu('hewan')" class="big-action rounded-xl bg-[#ff8b2b] px-5 py-2.5 font-extrabold text-white inline-flex items-center gap-1.5">
+                <span>Lanjut ke B. Hewan</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
 
+          <!-- TAMPILAN SUB-MENU B: BAGI HEWAN + SIMULASI 3D KEHANGATAN & RANTAI MAKANAN -->
+          <div id="benefit-view-hewan" class="hidden lesson-card p-6 sm:p-8 border-3 border-[#ffc896]">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="rounded-full bg-[#fff0e2] px-3.5 py-1 text-xs font-extrabold text-[#b85200]">SUB-MENU 2 DARI 3 • MANFAAT BAGI HEWAN</span>
+                <h2 class="main-title mt-2 text-2xl sm:text-3xl font-bold text-[#d46c16]">B. Manfaat Matahari bagi Hewan 🦋</h2>
+              </div>
+              <button type="button" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#eefaff] border border-[#b9dff0] px-4 py-2 text-sm font-extrabold text-[#075b9f] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span>Daftar Sub-Menu</span>
+              </button>
+            </div>
+
+            <div class="mt-5 grid lg:grid-cols-2 gap-6 items-center">
+              <div class="space-y-4">
+                <div class="rounded-2xl bg-[#fff0e2] border-2 border-[#ffc896] p-5 text-base sm:text-lg leading-relaxed text-[#6e3200]">
+                  <strong>Kehangatan &amp; Sumber Makanan:</strong> Panas Matahari membantu menghangatkan tubuh hewan di pagi hari (seperti kupu-kupu dan burung). Selain itu, cahaya Matahari membuat tumbuhan tumbuh subur sehingga hewan herbivora mendapatkan banyak makanan!
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-center">
+                  <div class="rounded-2xl bg-[#fff8dc] border border-[#ffd75e] p-3">
+                    <span class="text-2xl block">🌡️</span>
+                    <span class="text-xs font-extrabold text-[#8a6200]">Menghangatkan Tubuh Hewan</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#e8f7ec] border border-[#8cd19e] p-3">
+                    <span class="text-2xl block">🌿</span>
+                    <span class="text-xs font-extrabold text-[#247642]">Menyediakan Makanan Segar</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-3d-hewan" onclick="triggerAnimal3D()" class="w-full big-action rounded-2xl bg-[#ff8b2b] px-5 py-3.5 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <i data-lucide="sun" class="w-5 h-5"></i> <span>Hangatkan Alam &amp; Hewan (Simulasi 3D)</span>
+                </button>
+              </div>
+
+              <!-- Panggung 3D Hewan -->
+              <div>
+                <div onmousemove="tiltBenefit3D(event, 'stage-3d-hewan')" onmouseleave="resetBenefit3D('stage-3d-hewan')" class="benefit-3d-viewport bg-gradient-to-b from-[#ffd166] via-[#ffe8a3] to-[#b7e4c7]">
+                  <div id="stage-3d-hewan" class="benefit-3d-stage">
+                    <div class="ground-plane-3d bg-gradient-to-b from-[#74c69d] to-[#52b788]"></div>
+                    <div class="flex items-start justify-between z-10">
+                      <div class="mini-sun-3d"></div>
+                      <span id="hud-hewan" class="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#b85200] shadow">Suhu Pagi: Sejuk (18°C)</span>
+                    </div>
+                    <div id="ray-3d-hewan" class="diagonal-sunbeam-3d"></div>
+                    <div id="particles-hewan" class="absolute inset-0 pointer-events-none"></div>
+                    <div class="relative z-10 flex items-end justify-around pb-2">
+                      <div id="animal-node-1" class="prop-3d-node text-center">
+                        <span class="text-6xl block">🦋</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#b85200]">Kupu-Kupu Berjemur</span>
+                      </div>
+                      <div id="animal-node-2" class="prop-3d-node text-center">
+                        <span class="text-6xl block">🐇</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#247642]">Kelinci Makan Rumput</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p id="caption-3d-hewan" class="mt-2.5 text-center text-xs sm:text-sm font-extrabold text-[#b85200]">
+                  Klik tombol oranye untuk melihat sinar hangat Matahari membuat kupu-kupu terbang aktif!
+                </p>
+              </div>
+            </div>
+
+            <!-- Tombol Navigasi Sub-Menu -->
+            <div class="mt-6 pt-4 border-t-2 border-dashed border-[#ffd7b5] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="openBenefitSubmenu('tumbuhan')" class="rounded-xl bg-[#d9edf7] px-4 py-2.5 font-extrabold text-[#15324b] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Kembali ke A. Tumbuhan</span>
+              </button>
+              <span class="text-xs sm:text-sm font-bold text-[#b85200]">Sub-Menu 2 dari 3</span>
+              <button type="button" onclick="openBenefitSubmenu('manusia')" class="big-action rounded-xl bg-[#1677be] px-5 py-2.5 font-extrabold text-white inline-flex items-center gap-1.5">
+                <span>Lanjut ke C. Manusia</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAMPILAN SUB-MENU C: BAGI MANUSIA + SIMULASI 3D AKTIVITAS & PANEL SURYA -->
+          <div id="benefit-view-manusia" class="hidden lesson-card p-6 sm:p-8 border-3 border-[#9cd6f5]">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="rounded-full bg-[#eefaff] px-3.5 py-1 text-xs font-extrabold text-[#075b9f]">SUB-MENU 3 DARI 3 • MANFAAT BAGI MANUSIA</span>
+                <h2 class="main-title mt-2 text-2xl sm:text-3xl font-bold text-[#075b9f]">C. Manfaat Matahari bagi Manusia 🧑</h2>
+              </div>
+              <button type="button" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#eefaff] border border-[#b9dff0] px-4 py-2 text-sm font-extrabold text-[#075b9f] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span>Daftar Sub-Menu</span>
+              </button>
+            </div>
+
+            <div class="mt-5 grid lg:grid-cols-2 gap-6 items-center">
+              <div class="space-y-4">
+                <div class="rounded-2xl bg-[#eefaff] border-2 border-[#bfe4f7] p-5 text-base sm:text-lg leading-relaxed text-[#075b9f]">
+                  <strong>Manfaat Sehari-hari bagi Manusia:</strong> Manusia memanfaatkan panas Matahari untuk mengeringkan pakaian dan ikan asin, berjemur pagi untuk membentuk <strong>Vitamin D</strong> bagi tulang kuat, menerangi siang hari, serta menghasilkan listrik melalui <strong>panel surya</strong>!
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                  <div class="rounded-2xl bg-[#fff9db] border border-[#ffd75e] p-3">
+                    <span class="text-2xl block">👕</span>
+                    <span class="text-xs font-extrabold text-[#8a6200]">Jemur Pakaian</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#e8f7ec] border border-[#8cd19e] p-3">
+                    <span class="text-2xl block">🦴</span>
+                    <span class="text-xs font-extrabold text-[#247642]">Vitamin D Tulang</span>
+                  </div>
+                  <div class="rounded-2xl bg-[#eefaff] border border-[#9cd6f5] p-3">
+                    <span class="text-2xl block">🔋</span>
+                    <span class="text-xs font-extrabold text-[#075b9f]">Listrik Panel Surya</span>
+                  </div>
+                </div>
+                <button type="button" id="btn-3d-manusia" onclick="triggerHuman3D()" class="w-full big-action rounded-2xl bg-[#1677be] px-5 py-3.5 font-extrabold text-white inline-flex items-center justify-center gap-2">
+                  <i data-lucide="sun" class="w-5 h-5"></i> <span>Aktifkan Energi Matahari di Rumah (Simulasi 3D)</span>
+                </button>
+              </div>
+
+              <!-- Panggung 3D Manusia -->
+              <div>
+                <div onmousemove="tiltBenefit3D(event, 'stage-3d-manusia')" onmouseleave="resetBenefit3D('stage-3d-manusia')" class="benefit-3d-viewport bg-gradient-to-b from-[#90e0ef] via-[#caf0f8] to-[#e9edc9]">
+                  <div id="stage-3d-manusia" class="benefit-3d-stage">
+                    <div class="ground-plane-3d bg-gradient-to-b from-[#a3b18a] to-[#588157]"></div>
+                    <div class="flex items-start justify-between z-10">
+                      <div class="mini-sun-3d"></div>
+                      <span id="hud-manusia" class="rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-[#075b9f] shadow">Panel Surya: Siaga</span>
+                    </div>
+                    <div id="ray-3d-manusia" class="diagonal-sunbeam-3d"></div>
+                    <div id="particles-manusia" class="absolute inset-0 pointer-events-none"></div>
+                    <div class="relative z-10 flex items-end justify-around pb-2">
+                      <div id="human-node-1" class="prop-3d-node text-center">
+                        <span id="human-laundry-emoji" class="text-5xl block">👕💧</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#075b9f]">Jemuran</span>
+                      </div>
+                      <div id="human-node-2" class="prop-3d-node text-center">
+                        <span id="human-house-emoji" class="text-6xl block">🏡</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#075b9f]">Rumah Panel Surya</span>
+                      </div>
+                      <div id="human-node-3" class="prop-3d-node text-center">
+                        <span class="text-5xl block">🏃‍♂️</span>
+                        <span class="text-[11px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full text-[#247642]">Vitamin D</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p id="caption-3d-manusia" class="mt-2.5 text-center text-xs sm:text-sm font-extrabold text-[#075b9f]">
+                  Klik tombol biru untuk melihat pakaian mengering dan listrik panel surya menyala!
+                </p>
+              </div>
+            </div>
+
+            <!-- Tombol Navigasi Sub-Menu -->
+            <div class="mt-6 pt-4 border-t-2 border-dashed border-[#bfe4f7] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="openBenefitSubmenu('hewan')" class="rounded-xl bg-[#d9edf7] px-4 py-2.5 font-extrabold text-[#15324b] hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Kembali ke B. Hewan</span>
+              </button>
+              <span class="text-xs sm:text-sm font-bold text-[#075b9f]">Sub-Menu 3 dari 3</span>
+              <button type="button" onclick="openBenefitSubmenu('overview')" class="rounded-xl bg-[#2fa35c] px-5 py-2.5 font-extrabold text-white hover:scale-105 transition inline-flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i> <span>Selesai Jelajah Sub-Menu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tantangan Mini Materi 3 -->
           <div class="mt-6 lesson-card p-6 bg-[#fff8e6] border-2 border-[#ffd75e]">
             <h3 class="text-lg font-extrabold text-[#8a6200]">Tantangan Mini: Apa nama proses tumbuhan membuat makanannya sendiri dengan bantuan cahaya Matahari?</h3>
             <div class="mt-3 grid sm:grid-cols-3 gap-3">
@@ -1327,7 +1643,7 @@
           <div class="lesson-card p-5 mt-6">
             <div class="slide-footer !mt-0 !pt-0 !border-0">
               <button type="button" onclick="playTone('tap'); showPage('sun')" class="rounded-xl bg-[#d9edf7] px-4 py-2.5 font-bold hover:scale-105 transition inline-flex items-center gap-1.5">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Kembali</span>
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Kembali ke Materi 2</span>
               </button>
               <span class="text-sm font-bold text-[#35566d]">Tahap 8 dari 12</span>
               <button type="button" id="next-from-benefits" onclick="goNextFrom('benefits', 'game')" disabled class="rounded-xl bg-[#ff8b2b] px-6 py-3 font-extrabold text-white inline-flex items-center gap-1.5">
@@ -1713,6 +2029,7 @@
     let guideIndex = 0;
     let guideMaxReached = 0;
     let flippedGoals = new Set();
+    let visitedBenefitSubs = new Set();
     let selectedCard = null;
     let gameScore = 0;
     let gameDone = 0;
@@ -1721,7 +2038,6 @@
     let quizStreak = 0;
     let quizAnswered = false;
     let activeTypingTimer = null;
-    let laundryDryPct = 0;
     let spaceTimerInterval = null;
 
     const LOCAL_STORAGE_KEY = "ipas_energi_kelas4_unified_v9";
@@ -1735,7 +2051,7 @@
       apperception: "Aku ingin mendengar ceritamu! Pernahkah kamu berjemur di pagi hari? Tuliskan pengalamanmu di tiga kotak ini!",
       energy: "Energi adalah kemampuan melakukan kegiatan! Coba klik tombol benda-benda di Lab Mini untuk melihat aliran energinya bergerak!",
       sun: "Akulah Matahari, sumber energi terbesar bagi Bumi! Coba tekan tombol 'Luncurkan Cahaya' untuk melihat sinarku melintasi ruang angkasa 3D menuju Bumi!",
-      benefits: "Cahaya dan panasku membantu tumbuhan memasak makanan (fotosintesis), menghangatkan hewan, dan membantu aktivitas manusia!",
+      benefits: "Pilih salah satu sub-menu di bawah untuk masuk ke ruang simulasi 3D khusus Tumbuhan, Hewan, dan Manusia!",
       game: "Waktunya bermain! Pilih kartu manfaat Matahari lalu masukkan ke kotak Tumbuhan, Hewan, atau Manusia yang tepat!",
       quiz: "Uji ketelitianmu di Arena Tantangan! Baca pernyataannya baik-baik lalu pilih BENAR atau SALAH!",
       assessment: "Kamu hebat sudah sampai tahap ini! Jawablah 3 pertanyaan asesmen dengan kata-katamu sendiri ya!",
@@ -1750,7 +2066,7 @@
       { id: "apperception", icon: "💬", title: "5. Apersepsi", desc: "Ceritakan pengalamanmu", tip: "Bagikan pengalamanmu merasakan sinar Matahari pagi!" },
       { id: "energy", icon: "⚡", title: "6. Apa Itu Energi?", desc: "Pengertian & lab mini energi", tip: "Uji coba benda-benda di Lab Mini Energi!" },
       { id: "sun", icon: "☀️", title: "7. Matahari Sumber Energi", desc: "Simulasi 3D sinar ke Bumi", tip: "Luncurkan sinar Matahari 3D menuju planet Bumi!" },
-      { id: "benefits", icon: "🌿", title: "8. Manfaat Matahari", desc: "Bagi tumbuhan, hewan & manusia", tip: "Lihat simulasi fotosintesis tumbuhan hijau!" },
+      { id: "benefits", icon: "🌿", title: "8. Manfaat Matahari", desc: "3 Sub-Menu & Simulasi 3D", tip: "Jelajahi sub-menu 3D bagi tumbuhan, hewan, dan manusia!" },
       { id: "game", icon: "🧩", title: "9. Game Sortir", desc: "Kelompokkan manfaat Matahari", tip: "Mainkan game sortir kartu dan kumpulkan 3 bintang!" },
       { id: "quiz", icon: "🎯", title: "10. Kuis Benar / Salah", desc: "Kumpulkan bintang pemahaman", tip: "Tunjukkan ketelitianmu di 5 soal Benar/Salah!" },
       { id: "assessment", icon: "📝", title: "11. Asesmen", desc: "Jawab dengan bahasamu sendiri", tip: "Tuliskan jawaban hebatmu dengan kata-katamu sendiri!" },
@@ -1881,9 +2197,8 @@
         status.className = "mt-3 text-center text-sm sm:text-base font-extrabold text-[#b85200]";
       }
 
-      // Simulasi stopwatch cepat dari 00:00 menuju 08:20 (500 detik)
       let simSeconds = 0;
-      const targetSeconds = 500; // 8 menit 20 detik
+      const targetSeconds = 500;
       spaceTimerInterval = setInterval(() => {
         simSeconds += 25;
         if (simSeconds >= targetSeconds) {
@@ -1911,6 +2226,143 @@
           timerBadge.textContent = `Waktu Tempuh: ${mins}:${secs}`;
         }
       }, 95);
+    }
+
+    /* ============================================================
+       KONTROL SUB-MENU & SIMULASI 3D MANFAAT MATAHARI (MATERI 3)
+       ============================================================ */
+    function openBenefitSubmenu(subKey) {
+      playTone("tap");
+      const views = ["overview", "tumbuhan", "hewan", "manusia"];
+      views.forEach(v => {
+        const el = document.getElementById("benefit-view-" + v);
+        if (el) el.classList.toggle("hidden", v !== subKey);
+      });
+
+      // Perbarui gaya tombol tab cepat
+      const tabStyles = {
+        overview: { active: "bg-[#075b9f] text-white", idle: "bg-white text-[#075b9f] border-2 border-[#b9dff0]" },
+        tumbuhan: { active: "bg-[#247642] text-white border-2 border-[#247642]", idle: "bg-[#e8f7ec] text-[#247642] border-2 border-[#8cd19e]" },
+        hewan: { active: "bg-[#d46c16] text-white border-2 border-[#d46c16]", idle: "bg-[#fff0e2] text-[#b85200] border-2 border-[#ffc896]" },
+        manusia: { active: "bg-[#1677be] text-white border-2 border-[#1677be]", idle: "bg-[#eefaff] text-[#075b9f] border-2 border-[#9cd6f5]" }
+      };
+
+      views.forEach(v => {
+        const tabBtn = document.getElementById("subtab-" + v);
+        if (!tabBtn) return;
+        tabBtn.className = `rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5 ${v === subKey ? tabStyles[v].active : tabStyles[v].idle}`;
+      });
+
+      const speechTexts = {
+        overview: "Pilih salah satu sub-menu di bawah untuk masuk ke ruang simulasi 3D khusus Tumbuhan, Hewan, dan Manusia!",
+        tumbuhan: "Ini Sub-Menu Tumbuhan! Klik tombol hijau 'Sinari Tumbuhan' untuk melihat proses fotosintesis 3D secara langsung!",
+        hewan: "Ini Sub-Menu Hewan! Klik tombol oranye 'Hangatkan Alam & Hewan' untuk melihat manfaat panas Matahari dalam 3D!",
+        manusia: "Ini Sub-Menu Manusia! Klik tombol biru untuk melihat jemuran mengering dan listrik panel surya rumah menyala dalam 3D!"
+      };
+
+      if (speechTexts[subKey]) {
+        animateCaptainTyping("benefits", speechTexts[subKey]);
+      }
+
+      if (subKey !== "overview") {
+        visitedBenefitSubs.add(subKey);
+        const doneBadge = document.getElementById("subdone-" + subKey);
+        const cardBadge = document.getElementById("cardbadge-" + subKey);
+        if (doneBadge) doneBadge.classList.remove("hidden");
+        if (cardBadge) cardBadge.textContent = "Sudah Dilihat ✅";
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function tiltBenefit3D(e, stageId) {
+      const stage = document.getElementById(stageId);
+      if (!stage) return;
+      const rect = stage.parentElement.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width - 0.5;
+      const normY = (e.clientY - rect.top) / rect.height - 0.5;
+      stage.style.transform = `rotateX(${(-normY * 14).toFixed(1)}deg) rotateY(${(normX * 16).toFixed(1)}deg)`;
+    }
+
+    function resetBenefit3D(stageId) {
+      const stage = document.getElementById(stageId);
+      if (stage) stage.style.transform = "rotateX(0deg) rotateY(0deg)";
+    }
+
+    function spawnFloatingParticles3D(containerId, items, bgClass, textClass) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      items.forEach((label, idx) => {
+        setTimeout(() => {
+          const p = document.createElement("span");
+          p.className = `float-particle-3d ${bgClass} ${textClass} shadow`;
+          p.textContent = label;
+          p.style.left = (25 + Math.random() * 52) + "%";
+          p.style.bottom = (28 + Math.random() * 20) + "%";
+          box.appendChild(p);
+          setTimeout(() => p.remove(), 1950);
+        }, idx * 240);
+      });
+    }
+
+    function triggerPlant3D() {
+      const ray = document.getElementById("ray-3d-tumbuhan");
+      const hud = document.getElementById("hud-tumbuhan");
+      const n1 = document.getElementById("plant-node-1");
+      const n2 = document.getElementById("plant-node-2");
+      const cap = document.getElementById("caption-3d-tumbuhan");
+
+      if (ray) ray.classList.add("active-ray");
+      if (n1) n1.classList.add("energized");
+      if (n2) n2.classList.add("energized");
+      if (hud) hud.textContent = "Fotosintesis Aktif! O₂ Dihasilkan";
+      if (cap) cap.textContent = "Cahaya Matahari diserap daun hijau! Tumbuhan membuat makanan dan melepaskan oksigen (O₂).";
+
+      spawnFloatingParticles3D("particles-tumbuhan", ["🫧 O₂", "✨ Energi", "💧 Air Naik", "🫧 O₂"], "bg-white/95", "text-[#247642]");
+      playTone("success");
+      confetti();
+    }
+
+    function triggerAnimal3D() {
+      const ray = document.getElementById("ray-3d-hewan");
+      const hud = document.getElementById("hud-hewan");
+      const n1 = document.getElementById("animal-node-1");
+      const n2 = document.getElementById("animal-node-2");
+      const cap = document.getElementById("caption-3d-hewan");
+
+      if (ray) ray.classList.add("active-ray");
+      if (n1) n1.classList.add("energized");
+      if (n2) n2.classList.add("energized");
+      if (hud) hud.textContent = "Suhu Hangat: 28°C • Hewan Aktif";
+      if (cap) cap.textContent = "Tubuh kupu-kupu menjadi hangat untuk terbang, dan kelinci menikmati rumput segar yang tumbuh subur!";
+
+      spawnFloatingParticles3D("particles-hewan", ["🌡️ Hangat", "🌿 Rumput Subur", "☀️ Segar", "⚡ Aktif"], "bg-white/95", "text-[#b85200]");
+      playTone("success");
+      confetti();
+    }
+
+    function triggerHuman3D() {
+      const ray = document.getElementById("ray-3d-manusia");
+      const hud = document.getElementById("hud-manusia");
+      const n1 = document.getElementById("human-node-1");
+      const n2 = document.getElementById("human-node-2");
+      const n3 = document.getElementById("human-node-3");
+      const laundry = document.getElementById("human-laundry-emoji");
+      const house = document.getElementById("human-house-emoji");
+      const cap = document.getElementById("caption-3d-manusia");
+
+      if (ray) ray.classList.add("active-ray");
+      if (n1) n1.classList.add("energized");
+      if (n2) n2.classList.add("energized");
+      if (n3) n3.classList.add("energized");
+      if (laundry) laundry.textContent = "👕✨";
+      if (house) house.textContent = "🏡💡";
+      if (hud) hud.textContent = "Panel Surya: 100% Listrik Menyala";
+      if (cap) cap.textContent = "Pakaian kering sempurna, panel surya menyalakan lampu rumah, dan berjemur pagi membentuk Vitamin D!";
+
+      spawnFloatingParticles3D("particles-manusia", ["💨 Air Menguap", "⚡ Listrik Surya", "🦴 Vitamin D", "✨ Kering"], "bg-white/95", "text-[#075b9f]");
+      playTone("success");
+      confetti();
     }
 
     /* EFEK BINTANG TERBANG KE HEADER */
@@ -2364,6 +2816,7 @@
       if (id === "teacher") renderTeacherResults();
       if (id === "guide") renderGuide();
       if (id === "goals") completeStage("goals");
+      if (id === "benefits") openBenefitSubmenu("overview");
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2633,48 +3086,6 @@
         if (sunSvg) sunSvg.style.opacity = "0.2";
         if (earthIcon) earthIcon.textContent = "🌑";
         playTone("tryagain");
-      }
-    }
-
-    function showBenefitDetail(type) {
-      const box = document.getElementById("benefit-interactive-box");
-      const txt = document.getElementById("benefit-interactive-text");
-      const vis = document.getElementById("benefit-anim-visual");
-      const details = {
-        tumbuhan: ["🌻", "Fotosintesis: Daun hijau menangkap cahaya Matahari + air + udara untuk membuat makanan bagi tumbuhan agar tumbuh subur!"],
-        hewan: ["🦋", "Kehangatan & Makanan: Hewan berjemur agar tubuhnya hangat, dan hewan pemakan tumbuhan mendapat makanan karena tumbuhan tumbuh subur berkat Matahari!"],
-        manusia: ["🧑", "Manfaat Sehari-hari: Menjemur baju jadi cepat kering, berjemur pagi membentuk vitamin D untuk tulang kuat, dan panel surya menghasilkan listrik!"]
-      };
-      if (details[type]) {
-        if (vis) vis.textContent = details[type][0];
-        txt.textContent = details[type][1];
-      }
-      box.classList.remove("hidden");
-      playTone("tap");
-    }
-
-    function dryClothesSim() {
-      if (laundryDryPct >= 100) {
-        laundryDryPct = 0;
-      }
-      laundryDryPct = Math.min(100, laundryDryPct + 35);
-      const bar = document.getElementById("laundry-progress");
-      const icon = document.getElementById("laundry-icon");
-      const status = document.getElementById("laundry-status");
-      const btn = document.getElementById("dry-laundry-btn");
-
-      if (bar) bar.style.width = laundryDryPct + "%";
-      if (laundryDryPct < 100) {
-        icon.innerHTML = `👕<span class="steam-rise">💨</span>`;
-        status.textContent = `Panas Matahari menguapkan air... Pakaian sudah ${laundryDryPct}% kering! Tekan lagi!`;
-        playTone("tap");
-      } else {
-        icon.textContent = "👕✨";
-        status.textContent = "Pakaian 100% kering dan harum berkat energi panas Matahari!";
-        btn.innerHTML = `<i data-lucide="rotate-ccw" class="w-4 h-4 transition-transform duration-500 group-hover:-rotate-180"></i> <span>Ulangi Jemur</span>`;
-        if (window.lucide) lucide.createIcons();
-        playTone("success");
-        confetti();
       }
     }
 
